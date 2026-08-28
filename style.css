@@ -1,0 +1,894 @@
+/* =========================================================
+   99 SPEEDMART (APPLE-INSPIRED) HYBRID DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+    /* 99 Speedmart Brand Colors */
+    --brand-green: #064e3b;      /* Zuccini: Headers, Nav, Structural */
+    --brand-orange: #ff6600;     /* Blaze Orange: Buttons, Links, Actions */
+    --accent-yellow: #ffcc00;    /* Promos, Discount Tags, Stars */
+
+    /* Backgrounds & Surfaces */
+    --bg-warm: #fff7ed;          /* Serenade: App background */
+    --surface-card: #ffffff;     /* Pure white for bento and product cards */
+    
+    /* Typography Colors */
+    --text-main: #1f2937;        /* Very dark gray for readability */
+    --text-muted: #6b7280;       /* Lighter gray for original prices/weights */
+    --text-inverse: #ffffff;     /* White text on green/orange backgrounds */
+
+    /* Interactive States */
+    --orange-hover: #e65c00;
+    --green-hover: #053b2d;
+    
+    /* Hybrid Characteristics (Apple structure, retail proportions) */
+    --radius-lg: 16px;           /* Toned down from Apple's 30px for retail feel */
+    --radius-md: 12px;           /* Standard rounding for banners and maps */
+    --radius-sm: 8px;            /* Practical corners for product cards */
+    --radius-pill: 980px;        /* Apple's signature pill shape for chips/buttons */
+    
+    --shadow-retail: 0 2px 8px rgba(0, 0, 0, 0.08); /* Crisp, light retail shadow */
+    --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.12); /* Slightly elevated hover */
+}
+
+/* =========================================================
+   BASE & RESET
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-warm);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.47059;
+    padding-bottom: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Text Justification & Margin Tidiness */
+p, .stat-card, .bento-card, .problem-card, .benefit-card, .process-step, .timeline-card {
+    text-align: justify;
+}
+
+.hero-content p, header p, .bento-card > p.subtitle, .empty-state {
+    text-align: center !important;
+}
+
+/* =========================================================
+   TYPOGRAPHY & HEADERS
+   ========================================================= */
+header {
+    text-align: center;
+    margin: 4rem 0 3rem 0;
+    padding: 0 2rem;
+}
+
+h1 {
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--brand-green);
+    margin-bottom: 0.5rem;
+}
+
+h2, .section-title {
+    font-size: 28px;
+    line-height: 1.14;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--brand-green);
+    margin-bottom: 1.5rem;
+}
+
+p, ul {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+li {
+    margin-bottom: 0.8rem;
+    margin-left: 1.5rem;
+}
+
+li strong {
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+/* =========================================================
+   NAVIGATION (Solid 99 Speedmart Style)
+   ========================================================= */
+.top-nav {
+    background: var(--brand-green);
+    border-bottom: 4px solid var(--accent-yellow);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.top-nav a {
+    text-decoration: none;
+    color: var(--text-inverse);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    opacity: 0.9;
+    transition: all 0.2s ease;
+}
+
+.top-nav a:hover {
+    opacity: 1;
+    color: var(--accent-yellow);
+}
+
+/* =========================================================
+   HERO HEADER WITH STORE BACKGROUND
+   ========================================================= */
+.hero-section {
+    position: relative;
+    background-image: url('Assets/Images/hero\ background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding: 6rem 2rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(6, 78, 59, 0.85);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+    color: #e5e7eb;
+    font-size: 18px;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* =========================================================
+   BENTO GRID & DASHBOARD STATS
+   ========================================================= */
+.bento-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.bento-card, .stat-card {
+    background-color: var(--surface-card);
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-retail);
+    border: 1px solid #e5e7eb;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.bento-card:hover, .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stat-number, .stock-price {
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--brand-green);
+    font-variant-numeric: tabular-nums;
+}
+
+.stock-ticker-symbol {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    background: var(--bg-warm);
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 0.8rem;
+    border: 1px solid #e5e7eb;
+}
+
+@media (min-width: 900px) {
+    .span-2 {
+        grid-column: span 2;
+    }
+}
+
+/* =========================================================
+   UI COMPONENTS & BUTTONS
+   ========================================================= */
+.buy-btn, .add-to-cart-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background-color: var(--brand-orange);
+    color: var(--text-inverse);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.buy-btn:hover, .add-to-cart-btn:hover {
+    background-color: var(--orange-hover);
+}
+
+.dropdown-group { 
+    display: flex; 
+    gap: 1rem; 
+    flex-wrap: wrap; 
+    margin-bottom: 1.5rem; 
+}
+
+.clean-select {
+    flex: 1; 
+    min-width: 200px; 
+    padding: 1rem 1.5rem;
+    background: var(--surface-card); 
+    border: 1px solid #d1d5db; 
+    border-radius: var(--radius-sm);
+    font-size: 15px; 
+    font-weight: 600;
+    font-family: inherit; 
+    color: var(--text-main);
+    outline: none; 
+    cursor: pointer; 
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.clean-select:focus { 
+    border-color: var(--brand-orange); 
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.15); 
+}
+
+.clean-select:disabled { 
+    background: #f3f4f6;
+    color: var(--text-muted);
+    cursor: not-allowed; 
+    opacity: 0.7;
+}
+
+.store-list-container {
+    border: 1px solid #e5e7eb; 
+    border-radius: var(--radius-md); 
+    background: var(--surface-card);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.store-list { 
+    display: none; 
+    max-height: 350px; 
+    overflow-y: auto; 
+}
+
+.store-item { 
+    padding: 1.2rem 1.5rem; 
+    border-bottom: 1px solid #f3f4f6; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    transition: background-color 0.2s ease;
+}
+
+.store-item:hover { background-color: #f9fafb; }
+.store-item:last-child { border-bottom: none; }
+.store-item h4 { margin: 0; font-size: 16px; font-weight: 700; color: var(--brand-green); }
+.store-item p { margin: 0.2rem 0 0 0; font-size: 14px; color: var(--text-muted); }
+
+.empty-state {
+    text-align: center; 
+    padding: 3rem 2rem; 
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Animations & Ticker Status */
+@keyframes pulse {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.live-dot { 
+    animation: pulse 1.5s infinite ease-in-out; 
+    width: 8px; 
+    height: 8px; 
+    background: #16a34a; 
+    border-radius: 50%; 
+    display: inline-block;
+}
+
+.positive-text { color: #16a34a !important; }
+.negative-text { color: #dc2626 !important; }
+
+.fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================================
+   FEATURED INVENTORY & LOGOS
+   ========================================================= */
+.brand-logo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    align-items: center;
+}
+
+.brand-logo-item {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-sm);
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90px;
+    cursor: default;
+    transition: none; 
+    box-shadow: none;
+}
+
+.brand-logo-item img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 0;
+}
+
+/* =========================================================
+   BACKGROUND & TIMELINE STYLES
+   ========================================================= */
+.content-section {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.timeline-card {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-retail);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.timeline-year {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--brand-green);
+    letter-spacing: -0.04em;
+}
+
+@media (min-width: 768px) {
+    .timeline-card {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 3rem;
+    }
+    .timeline-year {
+        min-width: 120px;
+    }
+}
+
+/* =========================================================
+   OWNER & PROFILE GRID
+   ========================================================= */
+.owner-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .owner-grid {
+        grid-template-columns: 320px 1fr;
+    }
+}
+
+.owner-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    border: 1px solid #e2e8f0;
+}
+
+.biodata-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.biodata-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 15px;
+    text-align: left;
+}
+
+/* =========================================================
+   PAGE-SPECIFIC CARDS & BADGES (Problems, Process, Solutions, Benefits)
+   ========================================================= */
+.problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.problem-card {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: var(--shadow-retail);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.problem-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.process-step {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: var(--shadow-retail);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.process-step:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.step-number {
+    width: 48px;
+    height: 48px;
+    background: var(--brand-orange);
+    color: var(--text-inverse);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 auto 1.5rem auto;
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.benefit-card {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: var(--shadow-retail);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Badges & Tags */
+.improvement-badge, .problem-tag, .benefit-tag, .solution-tag, .process-tag {
+    display: inline-block;
+    background-color: #f0fdf4;
+    color: var(--brand-green);
+    border: 1px solid #bbf7d0;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    align-self: flex-start;
+    cursor: default;
+}
+
+/* =========================================================
+   CONCLUSION & SUMMARY BOX
+   ========================================================= */
+.conclusion-summary-box {
+    background: var(--brand-green);
+    color: var(--text-inverse);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    box-shadow: var(--shadow-retail);
+    margin-top: 2rem;
+}
+
+.conclusion-summary-box h3 {
+    color: var(--accent-yellow);
+    font-size: 24px;
+    margin-bottom: 1rem;
+}
+
+.conclusion-summary-box p {
+    color: #e5e7eb;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.takeaway-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 1.5rem;
+}
+
+.takeaway-item h4 {
+    color: var(--text-inverse);
+    font-size: 17px;
+    margin-bottom: 0.5rem;
+}
+
+.takeaway-item p {
+    color: #d1d5db;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =========================================================
+   SOURCE CITATION LINKS & UNPRESSABLE BADGES
+   ========================================================= */
+.source-link {
+    font-size: 13px;
+    color: var(--brand-orange);
+    text-decoration: none;
+    font-weight: 700;
+    margin-left: 0.3rem;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.source-link:hover {
+    color: var(--orange-hover);
+    text-decoration: underline;
+}
+
+.unpressable-badge {
+    cursor: default !important;
+    transition: none !important;
+    pointer-events: none;
+}
+
+.unpressable-badge:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    background-color: #f0fdf4 !important;
+}
+
+/* =========================================================
+   JUSTIFIED TEXT OPTIMIZATION (No White Space Gaps)
+   ========================================================= */
+p, .bento-card, .problem-card, .benefit-card, .process-step, .timeline-card {
+    text-align: justify;
+    text-justify: inter-word; /* Ensures even spacing distribution between words */
+    hyphens: auto;           /* Automatically hyphenate words to prevent large gaps */
+    -webkit-hyphens: auto;
+    -ms-hyphens: auto;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Maintain centered alignment for specific headers and subtitles */
+.hero-content p, header p, .bento-card > p.subtitle, .empty-state {
+    text-align: center !important;
+}
+
+/* Responsive Justification Adjustments */
+p {
+    text-align: left; /* Clean ragged right on mobile to avoid whitespace gaps */
+}
+
+@media (min-width: 768px) {
+    p {
+        text-align: justify; /* Justified layout for larger desktop screens */
+        text-justify: inter-word;
+        hyphens: auto;
+    }
+}
+
+/* =========================================================
+   TOP NAVIGATION LOGO ALIGNMENT
+   ========================================================= */
+.top-nav {
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+
+.nav-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+}
+
+.nav-logo-container img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    margin: 0;
+    border-radius: 0;
+}
+
+.nav-logo-container span {
+    color: var(--text-inverse);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+}
+
+.nav-links-container {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* =========================================================
+   FEATURED INVENTORY - CLEAN JUSTIFIED TEXT
+   ========================================================= */
+
+/* Category description */
+
+.inventory-title {
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+    margin: 0;
+    letter-spacing: -0.2px;
+}
+
+.inventory-description {
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    word-spacing: -0.8px;
+    letter-spacing: -0.15px;
+    line-height: 1.6;
+}
+
+.process-step {
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    border: 1px solid #e5e7eb;
+    box-shadow: var(--shadow-retail);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Space between Process H3 and paragraph */
+.process-step .inventory-title {
+    margin-bottom: 1rem;
+}
+
+/* =========================================================
+   SOLUTION PAGE - STANDARD CARD SIZE
+   ========================================================= */
+
+.solution-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+}
+
+.solution-card {
+    background: var(--surface-card);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow-retail);
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.solution-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.solution-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    background-color: #f1f5f9;
+}
+
+.solution-card .inventory-title {
+    margin-bottom: 1rem;
+}
+
+.solution-card p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    margin: 0;
+
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+
+/* Solution main intro card */
+.solution-intro {
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+}
+
+/* Conclusion Summary Cards */
+.summary-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.summary-card .inventory-title {
+    margin-bottom: 1rem;
+}
+
+.summary-card .inventory-description {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.6;
+}

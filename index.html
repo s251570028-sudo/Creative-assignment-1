@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>99 Speedmart - Near 'n Save</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Solid Brand Navigation with Logo -->
+    <nav class="top-nav">
+        <a href="index.html" class="nav-logo-container">
+            <img src="Assets/Images/logo.jpg" alt="99 Speedmart Logo">
+        </a>
+        <div class="nav-links-container">
+            <a href="index.html" style="color: var(--accent-yellow);">Home</a>
+            <a href="background.html">Background</a>
+            <a href="problem.html">Problem</a>
+            <a href="process.html">Process</a>
+            <a href="solution.html">Solution</a>
+            <a href="benefit.html">Benefits</a>
+            <a href="conclusion.html">Conclusion</a>
+            <a href="about me.html">About Me</a>
+        </div>
+    </nav>
+    <!-- Clean Header with Store Background -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 style="color: #FF6600;">99 Speedmart</h1>
+            <p>Near 'n Save. Exploring the scale of Malaysia's leading mini-market.</p>
+        </div>
+    </header>
+
+    <main class="bento-container">
+
+        <!-- 1. Live Stats Section -->
+        <div class="dashboard-grid span-2">
+            <!-- Outlet Counter -->
+            <div class="stat-card">
+                <div class="stat-label">Total Nationwide Outlets</div>
+                <div id="store-count" class="stat-number">0</div>
+            </div>
+
+            <!-- Real-style Market Share Ticker -->
+            <div class="stat-card">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 0.5rem; padding: 0 1rem;">
+                    <div class="stock-ticker-symbol" style="margin: 0;">BURSA: 99SMART (5326)</div>
+                    <div
+                        style="font-size: 11px; font-weight: 800; color: #16a34a; border: 1.5px solid #16a34a; padding: 3px 8px; border-radius: 6px; display: flex; align-items: center; gap: 6px;">
+                        <span class="live-dot"></span> LIVE
+                    </div>
+                </div>
+
+                <div class="stat-label" style="margin-top: 1rem;">Live Market Price</div>
+
+                <!-- Ticker Price & Arrow -->
+                <div class="stock-price" id="ticker-container"
+                    style="transition: color 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 0.2rem;">
+                    <span style="font-size: 32px; font-weight: 700; color: var(--text-muted);">RM</span>
+                    <span id="ticker-price">3.47</span>
+                    <span id="ticker-arrow" style="font-size: 40px; margin-left: 0.2rem;" class="positive-text">▲</span>
+                </div>
+
+                <!-- Net & Percentage Change -->
+                <div id="ticker-change" style="font-weight: 800; font-size: 16px; margin-top: 0.2rem;"
+                    class="positive-text">
+                    +0.02 (+0.58%)
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Outlet Locator Section -->
+        <section class="bento-card span-2">
+            <h2>Find an Outlet</h2>
+            <p>Select your state and city to view available branches.</p>
+
+            <div class="dropdown-group">
+                <select id="state-select" class="clean-select">
+                    <option value="" disabled selected>Select State</option>
+                </select>
+                <select id="city-select" class="clean-select" disabled>
+                    <option value="" disabled selected>Select City</option>
+                </select>
+            </div>
+
+            <div class="store-list-container">
+                <div id="empty-state-msg" class="empty-state">
+                    Waiting for selection...
+                </div>
+                <div id="store-list" class="store-list fade-in"></div>
+            </div>
+        </section>
+
+        <!-- 3. Featured Inventory & Core Categories Section with Realistic AI Imagery -->
+        <section class="bento-card span-2" style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);">
+            <h2>Featured Inventory & Core Categories</h2>
+            <p>A comprehensive look at the major fast-moving consumer groups stocked across 99 Speedmart racks
+                nationwide.</p>
+
+            <!-- Category Grid Container -->
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+
+                <!-- Category 1: F&B -->
+                <div
+                    style="background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); overflow: hidden; display: flex; flex-direction: column;">
+
+                    <div
+                        style="height: 220px; background: #f8fafc; display: flex; align-items: center; justify-content: center;">
+                        <img src="Assets/Images/f&b.jpg" alt="Food and Beverages"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1;">
+
+                        <h3 class="inventory-title">
+                            Food & Beverages (F&B)
+                        </h3>
+
+                        <p class="inventory-description" style="font-size: 14px; color: #64748b; margin: 0;">
+                            Rice, cooking oil, sugar, flour, canned goods, instant noodles, biscuits, snacks, coffee,
+                            tea, and everyday beverages.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- Category 2: Personal & Baby Care -->
+                <div
+                    style="background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); overflow: hidden; display: flex; flex-direction: column;">
+
+                    <div
+                        style="height: 220px; background: #f8fafc; display: flex; align-items: center; justify-content: center;">
+                        <img src="Assets/Images/diapers.jpg" alt="Personal and Baby Care"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1;">
+
+                        <h3 class="inventory-title">
+                            Personal & Baby Care
+                        </h3>
+
+                        <p class="inventory-description" style="font-size: 14px; color: #64748b; margin: 0;">
+                            Diapers, baby formula, wet wipes, shampoo, bath wash, toothpaste, oral hygiene items, and
+                            daily skincare.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- Category 3: Household & Cleaning -->
+                <div
+                    style="background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); overflow: hidden; display: flex; flex-direction: column;">
+
+                    <div
+                        style="height: 220px; background: #f8fafc; display: flex; align-items: center; justify-content: center;">
+                        <img src="Assets/Images/cleaning.jpg" alt="Household and Cleaning Products"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1;">
+
+
+                        <h3 class="inventory-title">
+                            Household & Cleaning
+                        </h3>
+
+                        <p class="inventory-description" style="font-size: 14px; color: #64748b; margin: 0;">
+                            Laundry detergent, dishwashing liquid, paper and tissue products, insecticides, and basic
+                            home maintenance supplies.
+                        </p>
+
+                    </div>
+                </div>
+
+
+                <!-- Category 4: Medicines & Health -->
+                <div
+                    style="background: #ffffff; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.04); overflow: hidden; display: flex; flex-direction: column;">
+
+                    <div
+                        style="height: 220px; background: #f8fafc; display: flex; align-items: center; justify-content: center;">
+                        <img src="Assets/Images/medicine.jpg" alt="Medicines and Health Essentials"
+                            style="width: 100%; height: 100%; object-fit: contain;">
+                    </div>
+
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex-grow: 1;">
+
+                        <h3 class="inventory-title">
+                            Medicines & Health
+                        </h3>
+                        <p class="inventory-description" style="font-size: 14px; color: #64748b; margin: 0;">
+                            Over-the-counter basic medical supplies, first-aid essentials, and nutritional health tonics
+                            for the family.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. SMOOTH NUMBER COUNTER
+           ========================================================= */
+        function animateValue(id, start, end, duration) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const easeOutExpo = (t) => t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const timeProgress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const visualProgress = easeOutExpo(timeProgress);
+
+                obj.innerHTML = Math.floor(visualProgress * (end - start) + start).toLocaleString();
+                if (timeProgress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end.toLocaleString();
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        /* =========================================================
+           2. LIVE MARKET TICKER LOGIC
+           ========================================================= */
+        let currentPrice = 3.47;
+        const previousClose = 3.45;
+
+        setInterval(() => {
+            let change = (Math.random() * 0.04) - 0.02;
+            currentPrice += change;
+
+            let netChange = currentPrice - previousClose;
+            let percentChange = (netChange / previousClose) * 100;
+
+            const priceEl = document.getElementById("ticker-price");
+            const containerEl = document.getElementById("ticker-container");
+            const arrowEl = document.getElementById("ticker-arrow");
+            const changeTextEl = document.getElementById("ticker-change");
+
+            priceEl.innerText = currentPrice.toFixed(2);
+
+            if (netChange >= 0) {
+                arrowEl.innerText = "▲";
+                arrowEl.className = "positive-text";
+                changeTextEl.className = "positive-text";
+                changeTextEl.innerText = `+${netChange.toFixed(2)} (+${percentChange.toFixed(2)}%)`;
+                containerEl.style.color = "#16a34a";
+            } else {
+                arrowEl.innerText = "▼";
+                arrowEl.className = "negative-text";
+                changeTextEl.className = "negative-text";
+                changeTextEl.innerText = `-${Math.abs(netChange).toFixed(2)} (${percentChange.toFixed(2)}%)`;
+                containerEl.style.color = "#dc2626";
+            }
+
+            setTimeout(() => containerEl.style.color = "var(--brand-green)", 600);
+
+        }, 3500);
+
+        /* =========================================================
+           3. OUTLET LOCATOR LOGIC
+           ========================================================= */
+        const locationData = {
+            "Kuala Lumpur": {
+                "Cheras": ["99 Speedmart Taman Connaught", "99 Speedmart Maluri", "99 Speedmart Bandar Sri Permaisuri", "99 Speedmart Taman Midah"],
+                "Setapak": ["99 Speedmart Danau Kota", "99 Speedmart Wangsa Maju Seksyen 2", "99 Speedmart Taman Melati"],
+                "Kepong": ["99 Speedmart Metro Prima", "99 Speedmart Jinjang Utara", "99 Speedmart Bandar Menjalara"],
+                "Bukit Jalil": ["99 Speedmart Bukit Jalil City", "99 Speedmart Sri Petaling"]
+            },
+            "Selangor": {
+                "Petaling Jaya": ["99 Speedmart SS2", "99 Speedmart Seksyen 14", "99 Speedmart Kelana Jaya", "99 Speedmart Ara Damansara"],
+                "Subang Jaya": ["99 Speedmart SS15", "99 Speedmart USJ 9", "99 Speedmart Putra Heights", "99 Speedmart Bandar Sunway"],
+                "Shah Alam": ["99 Speedmart Seksyen 7", "99 Speedmart Seksyen 13", "99 Speedmart Alam Impian", "99 Speedmart Kota Kemuning"],
+                "Klang": ["99 Speedmart Bukit Tinggi", "99 Speedmart Meru", "99 Speedmart Kapar", "99 Speedmart Bandar Botanic"],
+                "Kajang": ["99 Speedmart Bandar Sungai Long", "99 Speedmart Semenyih", "99 Speedmart Taman Prima Saujana"]
+            },
+            "Putrajaya": {
+                "Putrajaya": ["99 Speedmart Presint 8", "99 Speedmart Presint 9", "99 Speedmart Presint 15"]
+            },
+            "Johor": {
+                "Johor Bahru": ["99 Speedmart Mount Austin", "99 Speedmart Taman Pelangi", "99 Speedmart Bandar Dato Onn"],
+                "Skudai": ["99 Speedmart Mutiara Rini", "99 Speedmart Taman Universiti", "99 Speedmart Bukit Indah"],
+                "Batu Pahat": ["99 Speedmart Taman Flora Utama", "99 Speedmart Bukit Pasir"]
+            },
+            "Pulau Pinang": {
+                "George Town": ["99 Speedmart Jalan Macalister", "99 Speedmart Jelutong", "99 Speedmart Tanjung Tokong"],
+                "Bayan Lepas": ["99 Speedmart Bayan Baru", "99 Speedmart Sungai Ara", "99 Speedmart Relau"],
+                "Bukit Mertajam": ["99 Speedmart Alma", "99 Speedmart Bandar Perda", "99 Speedmart Machang Bubok"]
+            },
+            "Perak": {
+                "Ipoh": ["99 Speedmart Bercham", "99 Speedmart Gunung Rapat", "99 Speedmart Station 18", "99 Speedmart Meru Raya"],
+                "Taiping": ["99 Speedmart Kamunting", "99 Speedmart Pokok Assam"],
+                "Manjung": ["99 Speedmart Sitiawan", "99 Speedmart Seri Manjung"]
+            },
+            "Melaka": {
+                "Melaka Tengah": ["99 Speedmart Ayer Keroh", "99 Speedmart Batu Berendam", "99 Speedmart Malim Jaya", "99 Speedmart Kota Laksamana"],
+                "Alor Gajah": ["99 Speedmart Masjid Tanah", "99 Speedmart Pulau Sebang"]
+            },
+            "Negeri Sembilan": {
+                "Seremban": ["99 Speedmart Senawang", "99 Speedmart Seremban 2", "99 Speedmart Sikamat"],
+                "Nilai": ["99 Speedmart Bandar Baru Nilai", "99 Speedmart Desa Cempaka"],
+                "Port Dickson": ["99 Speedmart Lukut", "99 Speedmart Teluk Kemang"]
+            },
+            "Pahang": {
+                "Kuantan": ["99 Speedmart Indera Mahkota", "99 Speedmart Beserah", "99 Speedmart Tanjung Lumpur"],
+                "Temerloh": ["99 Speedmart Mentakab", "99 Speedmart Bandar Temerloh"]
+            },
+            "Kedah": {
+                "Sungai Petani": ["99 Speedmart Bandar Laguna Merbok", "99 Speedmart Taman Ria", "99 Speedmart Lagenda Heights"],
+                "Alor Setar": ["99 Speedmart Taman Pegawai", "99 Speedmart Tandop"],
+                "Kulim": ["99 Speedmart Taman Selasih", "99 Speedmart Lunas"]
+            },
+            "Kelantan": {
+                "Kota Bharu": ["99 Speedmart Kubang Kerian", "99 Speedmart Pengkalan Chepa", "99 Speedmart Wakaf Che Yeh"]
+            },
+            "Terengganu": {
+                "Kuala Terengganu": ["99 Speedmart Gong Badak", "99 Speedmart Batu Burok"],
+                "Kemaman": ["99 Speedmart Chukai"]
+            },
+            "Perlis": {
+                "Kangar": ["99 Speedmart Taman Sena", "99 Speedmart Seriab"],
+                "Padang Besar": ["99 Speedmart Pekan Padang Besar"]
+            },
+            "Sabah": {
+                "Kota Kinabalu": ["99 Speedmart Inanam", "99 Speedmart Luyang", "99 Speedmart Menggatal", "99 Speedmart Putatan"],
+                "Sandakan": ["99 Speedmart Bandar Indah", "99 Speedmart Bandar Prima"]
+            },
+            "Sarawak": {
+                "Kuching": ["99 Speedmart Batu Kawa", "99 Speedmart Matang", "99 Speedmart Tabuan Jaya"],
+                "Miri": ["99 Speedmart Senadin", "99 Speedmart Permyjaya"]
+            }
+        };
+
+        const stateSel = document.getElementById("state-select");
+        const citySel = document.getElementById("city-select");
+        const storeList = document.getElementById("store-list");
+        const msg = document.getElementById("empty-state-msg");
+
+        for (let state in locationData) {
+            stateSel.add(new Option(state, state));
+        }
+
+        stateSel.addEventListener("change", (e) => {
+            citySel.innerHTML = '<option value="" disabled selected>Select City</option>';
+            citySel.disabled = false;
+            storeList.style.display = "none";
+            msg.style.display = "block";
+
+            for (let city in locationData[e.target.value]) {
+                citySel.add(new Option(city, city));
+            }
+        });
+
+        citySel.addEventListener("change", (e) => {
+            const stores = locationData[stateSel.value][e.target.value];
+            storeList.innerHTML = "";
+            msg.style.display = "none";
+            storeList.style.display = "block";
+
+            stores.forEach(store => {
+                const mapLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store)}`;
+                storeList.innerHTML += `
+                    <div class="store-item fade-in">
+                        <div>
+                            <h4>${store}</h4>
+                            <p>${e.target.value}, ${stateSel.value}</p>
+                        </div>
+                        <a href="${mapLink}" target="_blank" class="buy-btn" style="width: auto; padding: 0.5rem 1rem; font-size: 13px;">Map ↗</a>
+                    </div>
+                `;
+            });
+        });
+
+        /* =========================================================
+           4. INITIALIZATION
+           ========================================================= */
+        window.onload = () => {
+            animateValue("store-count", 0, 3151, 2500);
+        };
+    </script>
+</body>
+
+</html>

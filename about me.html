@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Personal Biodata</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific layout styling for the About Me biodata page */
+        p, .bento-card {
+            text-align: justify;
+        }
+        .hero-content p, header p, .bento-card > p.subtitle {
+            text-align: center !important;
+        }
+        .bio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .bio-grid {
+                grid-template-columns: 280px 1fr;
+            }
+        }
+        .profile-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            border: 1px solid #e2e8f0;
+        }
+        .quote-box {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            background: var(--bg-warm);
+            border-left: 4px solid var(--brand-orange);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-style: italic;
+            color: var(--text-main);
+            text-align: left;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Solid Brand Navigation with Logo -->
+    <nav class="top-nav">
+         <a href="index.html" class="nav-logo-container">
+        <img src="Assets/Images/logo.jpg" alt="99 Speedmart Logo">
+    </a>
+    <div class="nav-links-container">
+        <a href="index.html">Home</a>
+        <a href="background.html">Background</a>
+        <a href="problem.html">Problem</a>
+        <a href="process.html">Process</a>
+        <a href="solution.html">Solution</a>
+        <a href="benefit.html">Benefits</a>
+        <a href="conclusion.html">Conclusion</a>
+        <a href="about me.html" style="color: var(--accent-yellow); font-weight: 600;">About Me</a>
+    </div>
+    </nav>
+
+    <!-- Clean Header with Store Background -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 style="color: #FF6600;">About Me</h1>  
+            <p>Personal biodata </p>
+        </div>
+    </header>
+
+    <main class="bento-container content-section" style="max-width: 1000px;">
+        
+        <!-- Profile & Biodata Card -->
+        <section class="bento-card" style="grid-column: 1 / -1;">
+            <h2>Personal Profile & Background</h2>
+            
+            <div class="bio-grid">
+                <div>
+                    <!-- Personal Photo -->
+                    <img src="Assets/Images/me.jpg" alt="Yong Mun Dick" class="profile-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&h=600&fit=crop'">
+                    <p style="text-align: center; font-size: 13px; margin-top: 0.8rem; color: var(--text-muted);">Yong Mun Dick</p>
+                </div>
+                <div>
+                    <h3 style="font-size: 24px; font-weight: 700; color: var(--brand-green); margin-bottom: 0.5rem; text-align: left;">Yong Mun Dick</h3>
+                    <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 1.5rem; text-align: left;">UniMAP Student</p>
+                    
+                    <ul class="biodata-list">
+                        <li><strong>Name:</strong> Yong Mun Dick</li>
+                        <li><strong>Age:</strong> 21</li>
+                        <li><strong>No matrics:</strong> 251570028 </li>
+                        <li><strong>Education:</strong> Student at Universiti Malaysia Perlis (UniMAP)</li>
+                    </ul>
+
+                    <div class="quote-box">
+                        "Ikut jangan takut, takut jangan ikut"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
